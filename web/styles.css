@@ -265,6 +265,15 @@ body {
   font-weight: bold;
   letter-spacing: 1px;
 }
+.logo-tagline {
+  font-family: var(--font-hud);
+  font-size: 0.48rem;
+  letter-spacing: 1.8px;
+  color: var(--gold-accent);
+  opacity: 0.75;
+  margin-top: 3px;
+  text-transform: uppercase;
+}
 
 .bg-circuit-svg {
   position: absolute;

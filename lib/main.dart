@@ -148,7 +148,7 @@ class _DashboardPageState extends State<DashboardPage> {
         ),
         const SizedBox(height: 6),
         Text(
-          'PHOENIX AI',
+          'PHOENIX',
           style: TextStyle(
             fontFamily: 'Orbitron',
             fontSize: 22,
@@ -190,6 +190,18 @@ class _DashboardPageState extends State<DashboardPage> {
               color: const Color(0xFFD4AF37).withOpacity(0.6),
             ),
           ],
+        ),
+        const SizedBox(height: 6),
+        Text(
+          '- SMART SAFETY SYSTEMS -',
+          style: TextStyle(
+            fontFamily: 'Orbitron',
+            color: const Color(0xFFD4AF37).withOpacity(0.7),
+            fontSize: 8,
+            fontWeight: FontWeight.bold,
+            letterSpacing: 1.5,
+          ),
+          textAlign: TextAlign.center,
         ),
       ],
     );
