@@ -83,12 +83,19 @@ class _DashboardPageState extends State<DashboardPage> {
           ),
           child: Stack(
             children: [
+              // High-tech circuit background overlay
+              Positioned.fill(
+                child: CustomPaint(
+                  painter: CircuitBackgroundPainter(),
+                ),
+              ),
+
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 15.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Header Logo
+                    // Header Logo with Phoenix Wings
                     _buildHeader(),
                     const SizedBox(height: 15),
 
@@ -135,15 +142,11 @@ class _DashboardPageState extends State<DashboardPage> {
   Widget _buildHeader() {
     return Column(
       children: [
-        const Text(
-          '★',
-          style: TextStyle(
-            color: Color(0xFFFFA726),
-            fontSize: 24,
-          ),
-          textAlign: TextAlign.center,
+        CustomPaint(
+          size: const Size(64, 32),
+          painter: PhoenixWingsPainter(),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 6),
         Text(
           'PHOENIX AI',
           style: TextStyle(
@@ -160,14 +163,33 @@ class _DashboardPageState extends State<DashboardPage> {
             ],
           ),
         ),
-        const Text(
-          '— X —',
-          style: TextStyle(
-            color: Color(0xFFFFA726),
-            fontSize: 9,
-            letterSpacing: 4,
-          ),
-          textAlign: TextAlign.center,
+        const SizedBox(height: 4),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: 30,
+              height: 1.2,
+              color: const Color(0xFFFFA726).withOpacity(0.6),
+            ),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 10.0),
+              child: Text(
+                'X',
+                style: TextStyle(
+                  color: Color(0xFFFFA726),
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1,
+                ),
+              ),
+            ),
+            Container(
+              width: 30,
+              height: 1.2,
+              color: const Color(0xFFFFA726).withOpacity(0.6),
+            ),
+          ],
         ),
       ],
     );
@@ -297,7 +319,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    _ble.isConnected ? '66' : '0',
+                    _ble.isConnected ? '65' : '0',
                     style: const TextStyle(
                       fontFamily: 'Orbitron',
                       fontSize: 24,
@@ -776,6 +798,101 @@ class HudMapPainter extends CustomPainter {
       ..close();
 
     canvas.drawPath(arrowPath, arrowPaint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+// Custom Painter to draw golden Phoenix wing logo emblem in header
+class PhoenixWingsPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = const Color(0xFFFFA726)
+      ..style = PaintingStyle.fill;
+
+    final path = Path();
+    
+    // Draw left wing feathers (symmetrical curve)
+    path.moveTo(size.width / 2, size.height * 0.85); // Center bottom
+    path.cubicTo(
+      size.width * 0.35, size.height * 0.9, 
+      size.width * 0.1, size.height * 0.7, 
+      0, size.height * 0.2
+    );
+    path.cubicTo(
+      size.width * 0.2, size.height * 0.45, 
+      size.width * 0.35, size.height * 0.45, 
+      size.width / 2, size.height * 0.5
+    );
+    
+    // Draw right wing feathers
+    path.moveTo(size.width / 2, size.height * 0.85); // Center bottom
+    path.cubicTo(
+      size.width * 0.65, size.height * 0.9, 
+      size.width * 0.9, size.height * 0.7, 
+      size.width, size.height * 0.2
+    );
+    path.cubicTo(
+      size.width * 0.8, size.height * 0.45, 
+      size.width * 0.65, size.height * 0.45, 
+      size.width / 2, size.height * 0.5
+    );
+
+    // Center bird head/crest details
+    path.moveTo(size.width / 2, size.height * 0.2);
+    path.lineTo(size.width * 0.46, size.height * 0.42);
+    path.lineTo(size.width * 0.54, size.height * 0.42);
+    path.close();
+
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+// Custom Painter to draw high-tech circuit board tracks in background
+class CircuitBackgroundPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = const Color(0xFF00E5FF).withOpacity(0.06)
+      ..strokeWidth = 1.2
+      ..style = PaintingStyle.stroke;
+
+    final dotPaint = Paint()
+      ..color = const Color(0xFF00E5FF).withOpacity(0.12)
+      ..style = PaintingStyle.fill;
+
+    // Track line 1 (Left Area)
+    final path1 = Path()
+      ..moveTo(size.width * 0.08, 0)
+      ..lineTo(size.width * 0.08, size.height * 0.35)
+      ..lineTo(size.width * 0.22, size.height * 0.49)
+      ..lineTo(size.width * 0.22, size.height);
+    canvas.drawPath(path1, paint);
+    canvas.drawCircle(Offset(size.width * 0.08, size.height * 0.25), 3, dotPaint);
+
+    // Track line 2 (Right Area)
+    final path2 = Path()
+      ..moveTo(size.width * 0.92, 0)
+      ..lineTo(size.width * 0.92, size.height * 0.42)
+      ..lineTo(size.width * 0.78, size.height * 0.56)
+      ..lineTo(size.width * 0.78, size.height);
+    canvas.drawPath(path2, paint);
+    canvas.drawCircle(Offset(size.width * 0.78, size.height * 0.72), 3, dotPaint);
+
+    // Track line 3 (Middle diagonal split)
+    final path3 = Path()
+      ..moveTo(size.width * 0.48, 0)
+      ..lineTo(size.width * 0.48, size.height * 0.12)
+      ..lineTo(size.width * 0.32, size.height * 0.28)
+      ..lineTo(size.width * 0.32, size.height * 0.75)
+      ..lineTo(size.width * 0.55, size.height * 0.98)
+      ..lineTo(size.width * 0.55, size.height);
+    canvas.drawPath(path3, paint);
   }
 
   @override
