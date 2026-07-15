@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHOENIX X - AI Voice Assistant Configurator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Space+Grotesk:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient background elements -->
+  <div class="ambient-glow bg-glow-1"></div>
+  <div class="ambient-glow bg-glow-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo-container">
+        <img src="assets/logo.jpg" alt="Phoenix X Logo" class="phoenix-logo">
+      </div>
+      <div class="header-status">
+        <div class="status-indicator-pill online" id="connection-pill">
+          <span class="pulse-dot"></span>
+          <span id="connection-text">ONLINE MODE</span>
+        </div>
+        <div class="latency-display" id="latency-display">Latency: <span id="ping-ms">24</span>ms</div>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="dashboard-grid">
+      
+      <!-- Left Column: Personalization -->
+      <section class="panel-section personalization-panel">
+        <div class="panel-header">
+          <div class="panel-icon">⚙️</div>
+          <h2>AI Personalization</h2>
+        </div>
+        
+        <div class="panel-content scrollable">
+          <!-- Companion Identity -->
+          <div class="config-group">
+            <h3>Companion Identity</h3>
+            <div class="input-row">
+              <label for="ai-name-select">AI Companion Name</label>
+              <select id="ai-name-select" class="form-control">
+                <option value="Nova" selected>Nova</option>
+                <option value="Aura">Aura</option>
+                <option value="Jarvis">Jarvis</option>
+                <option value="Athena">Athena</option>
+                <option value="Echo">Echo</option>
+                <option value="Atlas">Atlas</option>
+                <option value="Orion">Orion</option>
+                <option value="custom">-- Custom Name --</option>
+              </select>
+            </div>
+            
+            <div class="input-row id-custom-name hidden" id="custom-name-row">
+              <label for="ai-custom-name">Custom AI Name</label>
+              <input type="text" id="ai-custom-name" placeholder="Enter custom name..." class="form-control">
+            </div>
+
+            <div class="input-row">
+              <label for="wake-word-input">Wake Word Trigger</label>
+              <div class="wake-word-preview">
+                <span class="wake-prefix">Hey</span>
+                <input type="text" id="wake-word-input" class="form-control wake-word-val" value="Nova" readonly>
+              </div>
+              <small class="helper-text">AI will ONLY trigger when you say or type: <span class="highlight" id="wake-word-example">"Hey Nova"</span></small>
+            </div>
+          </div>
+
+          <!-- Voice Engine Customization -->
+          <div class="config-group">
+            <h3>Voice Engine</h3>
+            <div class="input-row">
+              <label for="voice-gender">Voice Tone Profile</label>
+              <div class="segmented-control">
+                <input type="radio" id="gender-male" name="voice-gender" value="male">
+                <label for="gender-male">Male</label>
+                <input type="radio" id="gender-female" name="voice-gender" value="female" checked>
+                <label for="gender-female">Female</label>
+                <input type="radio" id="gender-neutral" name="voice-gender" value="neutral">
+                <label for="gender-neutral">Neutral</label>
+              </div>
+            </div>
+
+            <div class="input-row">
+              <label for="voice-accent">Accent / Native Dialect</label>
+              <select id="voice-accent" class="form-control">
+                <!-- Will be dynamically populated with browser's speechSynthesis voices -->
+                <option value="en-US">English (United States)</option>
+                <option value="en-GB">English (Great Britain)</option>
+                <option value="en-IN">English (India)</option>
+                <option value="en-AU">English (Australia)</option>
+              </select>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-header">
+                <label for="pitch-slider">Pitch</label>
+                <span class="slider-value" id="pitch-val">1.0</span>
+              </div>
+              <input type="range" id="pitch-slider" min="0.5" max="2.0" step="0.1" value="1.0" class="neon-slider">
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-header">
+                <label for="speed-slider">Speaking Speed</label>
+                <span class="slider-value" id="speed-val">1.0x</span>
+              </div>
+              <input type="range" id="speed-slider" min="0.5" max="2.0" step="0.1" value="1.0" class="neon-slider">
+            </div>
+
+            <button type="button" class="btn btn-secondary btn-full" id="test-voice-btn">
+              <span>🔊 Test Voice Configuration</span>
+            </button>
+          </div>
+
+          <!-- AI Personality & Style -->
+          <div class="config-group">
+            <h3>Personality & Style</h3>
+            <div class="input-row">
+              <label for="personality-select">Behavior Profile</label>
+              <select id="personality-select" class="form-control">
+                <option value="Professional">Professional (Clear & Efficient)</option>
+                <option value="Friendly" selected>Friendly (Warm & Chatty)</option>
+                <option value="Minimal">Minimal (Ultra-short & Direct)</option>
+                <option value="Humorous">Humorous (Witty & Entertaining)</option>
+                <option value="Motivational">Motivational (Encouraging & Inspiring)</option>
+                <option value="Calm">Calm (Relaxed & Soothing)</option>
+                <option value="Military">Military (Disciplined, Brief & Tactical)</option>
+                <option value="custom">-- Custom Prompt --</option>
+              </select>
+            </div>
+
+            <div class="input-row hidden" id="custom-personality-row">
+              <label for="custom-personality-input">Custom Personality Description</label>
+              <textarea id="custom-personality-input" rows="2" placeholder="e.g., Speak like a pirate, sarcastic but safety-conscious..." class="form-control"></textarea>
+            </div>
+
+            <div class="input-row">
+              <label for="response-length">Max Response Length</label>
+              <select id="response-length" class="form-control">
+                <option value="brief">Brief & Direct (HUD Safe)</option>
+                <option value="standard" selected>Standard Conversation</option>
+                <option value="detailed">Detailed Explanations</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Center Column: HUD Simulator -->
+      <section class="panel-section hud-panel">
+        <div class="panel-header text-center">
+          <div class="hud-brand">PHOENIX X HUD SIMULATOR</div>
+        </div>
+
+        <div class="hud-container">
+          <!-- Holographic HUD Circle Ring -->
+          <div class="hud-circle-outer">
+            <div class="hud-circle-inner">
+              <div class="hud-scanner"></div>
+              
+              <!-- Voice Visualizer Canvas -->
+              <canvas id="visualizer-canvas" width="280" height="280"></canvas>
+
+              <!-- Central HUD Content -->
+              <div class="hud-center-content">
+                <div class="hud-speed-container">
+                  <div class="hud-speed-value" id="hud-speed">45</div>
+                  <div class="hud-speed-unit">KM/H</div>
+                </div>
+                <div class="hud-assist-status" id="hud-assist-state">AWAITING WAKE WORD</div>
+                <div class="hud-wake-word-glow" id="hud-wake-word-hint">"Hey Nova"</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom HUD Stats Overlay -->
+          <div class="hud-stats-grid">
+            <div class="hud-stat-box">
+              <span class="stat-icon">🔋</span>
+              <div class="stat-info">
+                <span class="stat-label">BATTERY</span>
+                <span class="stat-value" id="hud-stat-battery">84%</span>
+              </div>
+            </div>
+            <div class="hud-stat-box" id="hud-stat-gps-box">
+              <span class="stat-icon">📍</span>
+              <div class="stat-info">
+                <span class="stat-label">GPS STATUS</span>
+                <span class="stat-value text-glow-cyan" id="hud-stat-gps">LOCK (19.07, 72.87)</span>
+              </div>
+            </div>
+            <div class="hud-stat-box" id="hud-stat-camera-box">
+              <span class="stat-icon pulse-red-icon">📹</span>
+              <div class="stat-info">
+                <span class="stat-label">CAMERA</span>
+                <span class="stat-value" id="hud-stat-camera">STANDBY</span>
+              </div>
+            </div>
+            <div class="hud-stat-box" id="hud-stat-music-box">
+              <span class="stat-icon">🎵</span>
+              <div class="stat-info">
+                <span class="stat-label">MUSIC</span>
+                <span class="stat-value marquee-container"><span class="marquee-text" id="hud-stat-music">None (Paused)</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- HUD Navigation Overlay Frame -->
+          <div class="hud-nav-overlay hidden" id="hud-nav-overlay">
+            <div class="nav-header">
+              <span class="nav-indicator">⮝</span>
+              <span class="nav-instruction" id="hud-nav-instruction">Proceed along NH 48 for 2.5 km</span>
+            </div>
+            <div class="nav-sub">
+              <span>ETA: 12 mins</span> | <span id="hud-nav-dest">Destination: Home</span>
+            </div>
+          </div>
+
+          <!-- HUD Warning Alert Frame (Fatigue, Danger) -->
+          <div class="hud-alert-overlay hidden" id="hud-alert-overlay">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-content">
+              <div class="alert-title" id="hud-alert-title">FATIGUE DETECTED</div>
+              <div class="alert-desc" id="hud-alert-desc">Rider yawning patterns detected. Recommend taking a break.</div>
+            </div>
+          </div>
+
+          <!-- SOS Overlay -->
+          <div class="hud-sos-overlay hidden" id="hud-sos-overlay">
+            <div class="sos-glow"></div>
+            <div class="sos-content">
+              <div class="sos-title">SOS ALARM ACTIVE</div>
+              <div class="sos-timer" id="sos-countdown">10</div>
+              <div class="sos-desc">Broadcasting location to emergency contacts in 10s...</div>
+              <button class="btn btn-danger btn-sm" id="cancel-sos-btn">CANCEL SOS</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Privacy & Connection Settings Quick Access -->
+        <div class="hud-controls">
+          <div class="privacy-selector-card">
+            <h4>AI Privacy & Networking Mode</h4>
+            <div class="privacy-options">
+              <button class="privacy-btn" id="privacy-offline" data-mode="offline">
+                <span class="mode-icon">💾</span>
+                <div class="mode-meta">
+                  <div class="mode-name">Offline</div>
+                  <div class="mode-desc">Local processing (Safe & Fast)</div>
+                </div>
+              </button>
+              <button class="privacy-btn active" id="privacy-online" data-mode="online">
+                <span class="mode-icon">🌐</span>
+                <div class="mode-meta">
+                  <div class="mode-name">Online</div>
+                  <div class="mode-desc">Cloud AI (Full Capabilities)</div>
+                </div>
+              </button>
+              <button class="privacy-btn" id="privacy-hybrid" data-mode="hybrid">
+                <span class="mode-icon">⚡</span>
+                <div class="mode-meta">
+                  <div class="mode-name">Hybrid</div>
+                  <div class="mode-desc">Automatic fallback switching</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Commands & Console -->
+      <section class="panel-section terminal-panel">
+        <!-- Interactive voice terminal log -->
+        <div class="panel-header">
+          <div class="panel-icon">💬</div>
+          <h2>Interactive AI Console</h2>
+          <button class="btn btn-secondary btn-sm" id="clear-console-btn">Clear</button>
+        </div>
+
+        <div class="console-box">
+          <div class="console-log" id="console-log">
+            <div class="system-message">Phoenix X Smart System Booted.</div>
+            <div class="system-message">Voice recognition initialized. Say <span class="wake-word-highlight">"Hey Nova"</span> or use the terminal.</div>
+            <div class="ai-chat-bubble"><span class="chat-sender">Nova:</span> Ready to ride! Adjust settings on the left or create custom command triggers below. How can I help you today?</div>
+          </div>
+
+          <!-- Chat input bar with Mic -->
+          <div class="console-input-row">
+            <button class="mic-btn" id="voice-rec-btn" title="Toggle Voice Recognition (Needs microphone access)">
+              <span class="mic-icon">🎤</span>
+            </button>
+            <input type="text" id="chat-input" placeholder="Type a message or say 'Hey Nova'..." class="form-control chat-input">
+            <button class="btn btn-primary" id="send-chat-btn">Send</button>
+          </div>
+          <div class="mic-status-label" id="mic-status">Microphone Idle</div>
+        </div>
+
+        <!-- Custom Commands Manager -->
+        <div class="commands-manager">
+          <div class="panel-subheader">
+            <h3>Voice Action Triggers</h3>
+            <button class="btn btn-primary btn-xs" id="add-command-trigger">＋ New Command</button>
+          </div>
+
+          <div class="command-trigger-list scrollable-small" id="command-list">
+            <!-- Command template entries -->
+            <div class="command-card" data-phrase="start my ride">
+              <div class="command-header">
+                <span class="command-phrase">"Hey Nova, start my ride"</span>
+                <span class="badge badge-system">Default</span>
+              </div>
+              <div class="command-actions-summary">
+                ⚙️ Camera On | 🚴 Live HUD tracking | 🗺️ Navigation Start
+              </div>
+              <div class="command-card-footer">
+                <button class="btn btn-xs btn-outline btn-simulate" data-trigger="start my ride">Simulate</button>
+              </div>
+            </div>
+
+            <div class="command-card" data-phrase="turn on camera">
+              <div class="command-header">
+                <span class="command-phrase">"Hey Nova, turn on camera"</span>
+                <span class="badge badge-system">Default</span>
+              </div>
+              <div class="command-actions-summary">
+                📹 Set Camera: RECORDING
+              </div>
+              <div class="command-card-footer">
+                <button class="btn btn-xs btn-outline btn-simulate" data-trigger="turn on camera">Simulate</button>
+              </div>
+            </div>
+
+            <div class="command-card" data-phrase="call Dad">
+              <div class="command-header">
+                <span class="command-phrase">"Hey Nova, call Dad"</span>
+                <span class="badge badge-system">Default</span>
+              </div>
+              <div class="command-actions-summary">
+                📞 Initiate Call: Dad
+              </div>
+              <div class="command-card-footer">
+                <button class="btn btn-xs btn-outline btn-simulate" data-trigger="call Dad">Simulate</button>
+              </div>
+            </div>
+
+            <div class="command-card" data-phrase="I'm home">
+              <div class="command-header">
+                <span class="command-phrase">"Hey Nova, I'm home"</span>
+                <span class="badge badge-system">Default</span>
+              </div>
+              <div class="command-actions-summary">
+                📈 Summarize Ride | 🏁 Navigation Stop
+              </div>
+              <div class="command-card-footer">
+                <button class="btn btn-xs btn-outline btn-simulate" data-trigger="I'm home">Simulate</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+    </main>
+  </div>
+
+  <!-- Custom Command Creator Modal -->
+  <div class="modal-backdrop hidden" id="custom-command-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Create Custom Voice Command</h3>
+        <button class="close-btn" id="modal-close-btn">&times;</button>
+      </div>
+      <form id="custom-command-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="custom-command-phrase">Voice Trigger Phrase</label>
+            <div class="phrase-input-container">
+              <span class="phrase-prefix" id="modal-wake-word">Hey Nova,</span>
+              <input type="text" id="custom-command-phrase" placeholder="e.g. show emergency contact" class="form-control" required>
+            </div>
+            <small class="helper-text">Trigger will be checked as a match matching: "Hey Nova, [phrase]"</small>
+          </div>
+
+          <div class="form-group">
+            <label>Select Actions to Trigger (Multiple Allowed)</label>
+            <div class="checkbox-grid">
+              <label class="checkbox-container">
+                <input type="checkbox" name="actions" value="camera_on">
+                <span class="checkmark"></span>
+                Start Camera Recording
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="actions" value="camera_off">
+                <span class="checkmark"></span>
+                Stop Camera Recording
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="actions" value="start_ride">
+                <span class="checkmark"></span>
+                Start Ride Tracking (Speed simulation)
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="actions" value="stop_ride">
+                <span class="checkmark"></span>
+                End Ride & Show Summary
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="actions" value="start_navigation">
+                <span class="checkmark"></span>
+                Start GPS Map Navigation
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="actions" value="sos_alert">
+                <span class="checkmark"></span>
+                Trigger SOS Emergency Countdown
+              </label>
+              <label class="checkbox-container" id="play-music-checkbox">
+                <input type="checkbox" name="actions" value="play_music">
+                <span class="checkmark"></span>
+                Play Highway Ride Playlist
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="actions" value="say_phrase" id="action-say-phrase-check">
+                <span class="checkmark"></span>
+                Speak Custom Response Phrase
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group hidden" id="custom-say-phrase-group">
+            <label for="custom-response-speech">Custom Speech Response</label>
+            <input type="text" id="custom-response-speech" placeholder="e.g. Triggering safety protocol now." class="form-control">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Command</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

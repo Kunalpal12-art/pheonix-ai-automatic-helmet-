@@ -1,0 +1,8 @@
+# IDE / System files
+.gemini/
+.agents/
+.vscode/
+.idea/
+*.log
+Thumbs.db
+.DS_Store
