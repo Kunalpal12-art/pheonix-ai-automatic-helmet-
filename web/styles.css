@@ -6,8 +6,8 @@
   --border-muted: rgba(255, 255, 255, 0.08);
   
   /* Cyber Accent Palette */
-  --gold-accent: #ffa726;
-  --gold-accent-glow: rgba(255, 167, 38, 0.35);
+  --gold-accent: #D4AF37;
+  --gold-accent-glow: rgba(212, 175, 55, 0.3);
   --cyber-cyan: #00f0ff;
   --cyber-cyan-glow: rgba(0, 240, 255, 0.35);
   --cyber-green: #39ff14;
@@ -241,8 +241,10 @@ body {
   font-size: 1.15rem;
   font-weight: 900;
   letter-spacing: 2.5px;
-  color: var(--gold-accent);
-  text-shadow: 0 0 10px var(--gold-accent-glow);
+  background: linear-gradient(180deg, #FFF5C3 0%, #D4AF37 55%, #8C6700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 2px rgba(212, 175, 55, 0.3));
 }
 .logo-subtitle-row {
   display: flex;

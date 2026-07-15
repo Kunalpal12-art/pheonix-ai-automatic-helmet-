@@ -19,7 +19,7 @@ class PhoenixApp extends StatelessWidget {
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: const Color(0xFF07080D),
         colorScheme: const ColorScheme.dark(
-          primary: Color(0xFFFFA726), // Gold Accent
+          primary: Color(0xFFD4AF37), // Gold Accent
           secondary: Color(0xFF00E5FF), // Cyber Cyan
           surface: Color(0xFF0D111C),
         ),
@@ -154,10 +154,10 @@ class _DashboardPageState extends State<DashboardPage> {
             fontSize: 22,
             fontWeight: FontWeight.w900,
             letterSpacing: 2.5,
-            color: const Color(0xFFFFA726),
+            color: const Color(0xFFD4AF37),
             shadows: [
               Shadow(
-                color: const Color(0xFFFFA726).withOpacity(0.3),
+                color: const Color(0xFFD4AF37).withOpacity(0.3),
                 blurRadius: 10,
               ),
             ],
@@ -170,14 +170,14 @@ class _DashboardPageState extends State<DashboardPage> {
             Container(
               width: 30,
               height: 1.2,
-              color: const Color(0xFFFFA726).withOpacity(0.6),
+              color: const Color(0xFFD4AF37).withOpacity(0.6),
             ),
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 10.0),
               child: Text(
                 'X',
                 style: TextStyle(
-                  color: Color(0xFFFFA726),
+                  color: Color(0xFFD4AF37),
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 1,
@@ -187,7 +187,7 @@ class _DashboardPageState extends State<DashboardPage> {
             Container(
               width: 30,
               height: 1.2,
-              color: const Color(0xFFFFA726).withOpacity(0.6),
+              color: const Color(0xFFD4AF37).withOpacity(0.6),
             ),
           ],
         ),
@@ -228,7 +228,7 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   Widget _buildActionButton(String label, String emoji, bool isActive, VoidCallback onTap) {
-    final activeColor = const Color(0xFFFFA726);
+    final activeColor = const Color(0xFFD4AF37);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8.0),
       child: InkWell(
@@ -476,7 +476,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   emoji: _ble.isCameraRecording ? '⏹️' : '📹',
                   bgColor: Colors.white12,
                   textColor: Colors.white,
-                  borderColor: const Color(0xFFFFA726),
+                  borderColor: const Color(0xFFD4AF37),
                   onTap: () {
                     if (_ble.isConnected) _ble.toggleCamera();
                   },
@@ -788,7 +788,7 @@ class HudMapPainter extends CustomPainter {
 
     // Draw location arrow
     final arrowPaint = Paint()
-      ..color = const Color(0xFFFFA726)
+      ..color = const Color(0xFFD4AF37)
       ..style = PaintingStyle.fill;
 
     final arrowPath = Path()
@@ -809,7 +809,7 @@ class PhoenixWingsPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0xFFFFA726)
+      ..color = const Color(0xFFD4AF37)
       ..style = PaintingStyle.fill;
 
     final path = Path();

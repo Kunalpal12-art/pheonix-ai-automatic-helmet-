@@ -78,8 +78,15 @@
             <div class="header-emblem">
               <!-- SVG Gold Phoenix Logo Wings -->
               <svg class="phoenix-icon" viewBox="0 0 100 50">
-                <path d="M50 45 C35 48 10 38 0 10 C20 22 35 22 50 25 C65 22 80 22 100 10 C90 38 65 48 50 45 Z" fill="#FFA726" />
-                <path d="M50 10 L46 22 L54 22 Z" fill="#FFA726" />
+                <defs>
+                  <linearGradient id="gold-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFF5C3" />
+                    <stop offset="40%" stop-color="#D4AF37" />
+                    <stop offset="100%" stop-color="#8C6700" />
+                  </linearGradient>
+                </defs>
+                <path d="M50 45 C35 48 10 38 0 10 C20 22 35 22 50 25 C65 22 80 22 100 10 C90 38 65 48 50 45 Z" fill="url(#gold-grad)" />
+                <path d="M50 10 L46 22 L54 22 Z" fill="url(#gold-grad)" />
               </svg>
             </div>
             <h1 class="logo-title">PHOENIX AI</h1>
