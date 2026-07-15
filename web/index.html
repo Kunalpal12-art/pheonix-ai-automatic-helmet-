@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHOENIX AI - X Smart Dashboard</title>
+  <!-- Google Fonts: Orbitron (HUD/Display), Space Grotesk (headings), and Plus Jakarta Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient cybernetic backgrounds -->
+  <div class="ambient-glow bg-glow-1"></div>
+  <div class="ambient-glow bg-glow-2"></div>
+  
+  <div class="workspace-wrapper">
+    <!-- Desktop Presentation Side-panel -->
+    <div class="presentation-panel">
+      <div class="brand-info">
+        <span class="badge">PROTOTYPE</span>
+        <h1>Phoenix AI <span class="accent">- X -</span></h1>
+        <p class="subtitle">Autonomous Helmet Companion Application</p>
+      </div>
+      <div class="spec-list">
+        <div class="spec-item">
+          <span class="spec-label">Project Type</span>
+          <span class="spec-val">Flutter Web / Mobile Project</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Remote Repo</span>
+          <span class="spec-val">Kunalpal12-art/pheonix-ai-automatic-helmet-</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Visual Design</span>
+          <span class="spec-val">Futuristic Gold & Cyber Cyan HUD</span>
+        </div>
+      </div>
+      <div class="instructions">
+        <h3>Interactive Demo Guide</h3>
+        <ul>
+          <li>Click the <strong>AI Mic</strong> button to trigger voice assistant listening mode.</li>
+          <li>Click <strong>SOS</strong> to simulate crash detection and launch the emergency dispatch countdown.</li>
+          <li>Toggle <strong>Start Recording</strong> to simulate the helmet camera save pipeline.</li>
+          <li>The speedometer updates dynamically to reflect the simulated ride speed.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Smartphone Mockup Wrapper -->
+    <div class="phone-shell">
+      <div class="phone-screen">
+        <!-- Status Bar -->
+        <div class="status-bar">
+          <div class="status-time">09:41</div>
+          <div class="status-icons">
+            <span class="sig-strength">📶</span>
+            <span class="network-type">5G</span>
+            <span class="battery-icon">🔋</span>
+          </div>
+        </div>
+
+        <!-- Phone App Content -->
+        <div class="app-body">
+          
+          <!-- App Header -->
+          <header class="app-header">
+            <div class="header-emblem">
+              <!-- SVG Gold Phoenix Logo -->
+              <svg class="phoenix-icon" viewBox="0 0 100 100">
+                <path d="M50 15 L62 42 L90 42 L67 60 L76 88 L50 71 L24 88 L33 60 L10 42 L38 42 Z" fill="#FFA726" />
+                <path d="M50 25 L58 45 L80 45 L62 58 L69 80 L50 67 L31 80 L38 58 L20 45 L42 45 Z" fill="#FFB74D" opacity="0.8" />
+              </svg>
+            </div>
+            <h1 class="logo-title">PHOENIX AI</h1>
+            <div class="logo-subtitle">— X —</div>
+          </header>
+
+          <!-- Action Items Bar -->
+          <div class="action-grid">
+            <div class="action-item active" id="action-voice">
+              <div class="action-btn">🎙️</div>
+              <div class="action-label">AI Voice<br>Assistant</div>
+            </div>
+            <div class="action-item">
+              <div class="action-btn">🛡️</div>
+              <div class="action-label">Accident<br>Detection</div>
+            </div>
+            <div class="action-item">
+              <div class="action-btn">📍</div>
+              <div class="action-label">Live<br>Location</div>
+            </div>
+            <div class="action-item">
+              <div class="action-btn">📹</div>
+              <div class="action-label">Ride<br>Recording</div>
+            </div>
+            <div class="action-item">
+              <div class="action-btn">📶</div>
+              <div class="action-label">Smart<br>Connectivity</div>
+            </div>
+          </div>
+
+          <!-- HUD Map Section -->
+          <div class="hud-map-card">
+            <!-- Simulated Map Canvas/Grid -->
+            <div class="map-bg">
+              <div class="map-grid-lines"></div>
+              <!-- Glowing neon routes -->
+              <svg class="map-route-svg" viewBox="0 0 300 180">
+                <path d="M 20 160 Q 100 120 120 90 T 220 40 L 280 20" fill="none" stroke="#00f0ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="route-line-glow" />
+                <path d="M 20 160 Q 100 120 120 90 T 220 40 L 280 20" fill="none" stroke="#00f0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="route-line" />
+                <polygon points="120,90 114,98 126,98" fill="#ff9f1c" class="location-marker" />
+              </svg>
+            </div>
+            
+            <!-- Map controls -->
+            <button class="compass-btn">🧭</button>
+            
+            <!-- Circular Speedometer Gauge overlay -->
+            <div class="speedometer-widget">
+              <svg class="speed-ring" viewBox="0 0 100 100">
+                <circle class="ring-bg" cx="50" cy="50" r="42" />
+                <circle class="ring-fill" cx="50" cy="50" r="42" id="speed-meter-fill" />
+              </svg>
+              <div class="speed-text-container">
+                <span class="speed-val" id="speed-val">65</span>
+                <span class="speed-unit">km/h</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- System Status Card -->
+          <div class="status-card">
+            <div class="status-info">
+              <h3 class="status-header">System Status:</h3>
+              <div class="status-verdict">Optimal</div>
+              
+              <ul class="telemetry-list">
+                <li>
+                  <span class="tele-icon">🔋</span>
+                  <span class="tele-label">Battery:</span>
+                  <span class="tele-val" id="tele-battery">85%</span>
+                </li>
+                <li>
+                  <span class="tele-icon">📷</span>
+                  <span class="tele-label">Camera:</span>
+                  <span class="tele-val" id="tele-camera">On</span>
+                </li>
+                <li>
+                  <span class="tele-icon">📶</span>
+                  <span class="tele-label">Network:</span>
+                  <span class="tele-val">LTE</span>
+                </li>
+              </ul>
+            </div>
+            
+            <!-- Generated Helmet Asset Image -->
+            <div class="helmet-image-container">
+              <img src="assets/helmet.png" alt="Phoenix Smart Helmet" class="helmet-image">
+            </div>
+          </div>
+
+          <!-- Ride Controls -->
+          <div class="controls-card">
+            <h3>Ride Controls</h3>
+            <div class="controls-grid">
+              <button class="control-btn border-gold" id="btn-record">
+                <span class="btn-icon" id="icon-record">⏹️</span>
+                <span class="btn-label" id="label-record">Stop Rec</span>
+              </button>
+              <button class="control-btn bg-danger" id="btn-sos">
+                <span class="btn-icon">🚨</span>
+                <span class="btn-label">SOS</span>
+              </button>
+              <button class="control-btn bg-cyan-dim" id="btn-mic">
+                <span class="btn-icon" id="icon-mic">🎙️</span>
+                <span class="btn-label">AI Mic</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Recent Alerts -->
+          <div class="alert-banner" id="alert-banner">
+            <span class="alert-icon">⚠️</span>
+            <div class="alert-content">
+              <span class="alert-title">AI Alert:</span>
+              <span class="alert-msg">Vehicle in blind spot (30m)</span>
+            </div>
+            <span class="alert-chevron">❯</span>
+          </div>
+
+          <!-- Footer Metadata -->
+          <footer class="app-footer">
+            <div class="stat-cost">Estimated Ride Cost: <span class="cyan-text">₹350 (2h)</span></div>
+            <div class="stat-dist">Total Distance: 15km</div>
+          </footer>
+
+        </div>
+
+        <!-- SOS Overlay Countdown Screen -->
+        <div class="sos-screen" id="sos-screen">
+          <div class="sos-alert-badge">⚠️</div>
+          <h2>ACCIDENT DETECTED</h2>
+          <p>A severe impact was captured by the helmet sensors. Dispatching SOS alerts with your real-time coordinates in:</p>
+          <div class="sos-timer" id="sos-timer">15</div>
+          <div class="sos-seconds-label">Seconds</div>
+          <p class="sos-cancel-hint">Speak "Cancel" or tap below to abort</p>
+          <button class="sos-abort-btn" id="btn-sos-abort">I'm Okay - Cancel SOS</button>
+        </div>
+
+        <!-- Voice Assistant Speaking/Listening Overlay -->
+        <div class="voice-screen" id="voice-screen">
+          <div class="voice-glow-core">
+            <div class="glow-ring ring-1"></div>
+            <div class="glow-ring ring-2"></div>
+            <div class="glow-ring ring-3"></div>
+            <div class="voice-icon-inner">🎙️</div>
+          </div>
+          <h2 id="voice-caption">Hey Nova</h2>
+          <p id="voice-subtitle">How can I assist you, sir?</p>
+          <div class="wave-visualizer">
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+          </div>
+          <button class="voice-close-btn" id="btn-voice-close">Dismiss</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

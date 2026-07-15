@@ -26,10 +26,11 @@ const server = http.createServer((req, res) => {
         return;
     }
 
-    let filePath = path.join(__dirname, decodedPath);
+    let filePath = path.join(__dirname, 'web', decodedPath);
+    let webDir = path.join(__dirname, 'web');
     
     // Safety check: prevent directory traversal
-    if (!filePath.startsWith(__dirname)) {
+    if (!filePath.startsWith(webDir)) {
         res.writeHead(403);
         res.end('Forbidden');
         return;
