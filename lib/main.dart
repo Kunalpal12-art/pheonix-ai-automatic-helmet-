@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import 'services/bluetooth_service.dart';
+import 'services/voice_assistant.dart';
+import 'services/sos_service.dart';
 
 void main() {
-  runApp(const PhoenixAiApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const PhoenixApp());
 }
 
-class PhoenixAiApp extends StatelessWidget {
-  const PhoenixAiApp({super.key});
+class PhoenixApp extends StatelessWidget {
+  const PhoenixApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -15,29 +19,52 @@ class PhoenixAiApp extends StatelessWidget {
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: const Color(0xFF07080D),
         colorScheme: const ColorScheme.dark(
-          primary: Color(0xFFFFA726), // Gold/Amber accent
-          secondary: Color(0xFF00E5FF), // Cyan details
+          primary: Color(0xFFFFA726), // Gold Accent
+          secondary: Color(0xFF00E5FF), // Cyber Cyan
           surface: Color(0xFF0D111C),
         ),
       ),
-      home: const DashboardScreen(),
+      home: const DashboardPage(),
     );
   }
 }
 
-class DashboardScreen extends StatefulWidget {
-  const DashboardScreen({super.key});
+class DashboardPage extends StatefulWidget {
+  const DashboardPage({super.key});
 
   @override
-  State<DashboardScreen> createState() => _DashboardScreenState();
+  State<DashboardPage> createState() => _DashboardPageState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen> {
-  bool _isRecording = true;
-  bool _isListening = false;
-  int _batteryLevel = 85;
-  int _speed = 65;
-  String _networkType = "LTE";
+class _DashboardPageState extends State<DashboardPage> {
+  final BluetoothService _ble = BluetoothService();
+  final VoiceAssistantService _voice = VoiceAssistantService();
+  final SosService _sos = SosService();
+
+  @override
+  void initState() {
+    super.initState();
+    // Initialize services
+    _voice.initSpeech();
+    _sos.startCrashMonitoring();
+
+    // Listen to changes to rebuild UI
+    _ble.addListener(_updateState);
+    _voice.addListener(_updateState);
+    _sos.addListener(_updateState);
+  }
+
+  void _updateState() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _ble.removeListener(_updateState);
+    _voice.removeListener(_updateState);
+    _sos.removeListener(_updateState);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,41 +81,51 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ],
             ),
           ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 15.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // Header Logo
-                _buildHeader(),
-                const SizedBox(height: 15),
+          child: Stack(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 15.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // Header Logo
+                    _buildHeader(),
+                    const SizedBox(height: 15),
 
-                // Top Quick Actions row
-                _buildQuickActions(),
-                const SizedBox(height: 15),
+                    // Top Action Buttons
+                    _buildQuickActions(),
+                    const SizedBox(height: 15),
 
-                // Map & Speedometer HUD Section
-                Expanded(
-                  child: _buildHudSection(),
+                    // Map & Speedometer Section
+                    Expanded(
+                      child: _buildHudSection(),
+                    ),
+                    const SizedBox(height: 15),
+
+                    // System Status Card
+                    _buildSystemStatusCard(),
+                    const SizedBox(height: 15),
+
+                    // Ride Controls Card
+                    _buildRideControls(),
+                    const SizedBox(height: 15),
+
+                    // Recent Alerts Card
+                    _buildRecentAlerts(),
+                    const SizedBox(height: 15),
+
+                    // Footer Stats
+                    _buildFooterStats(),
+                  ],
                 ),
-                const SizedBox(height: 15),
+              ),
 
-                // System Status
-                _buildSystemStatusCard(),
-                const SizedBox(height: 15),
-
-                // Ride Controls
-                _buildRideControls(),
-                const SizedBox(height: 15),
-
-                // Recent Alerts
-                _buildRecentAlerts(),
-                const SizedBox(height: 15),
-
-                // Footer Statistics
-                _buildFooterStats(),
-              ],
-            ),
+              // Full Screen SOS Warning Overlay
+              if (_sos.isInSosState) _buildSosWarningOverlay(),
+              
+              // Full Screen Voice Assistant Overlay (when listening)
+              if (_voice.isListening) _buildVoiceAssistantOverlay(),
+            ],
           ),
         ),
       ),
@@ -98,38 +135,36 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget _buildHeader() {
     return Column(
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(
-              Icons.local_fire_department, // Represents the Phoenix emblem
-              color: Color(0xFFFFA726),
-              size: 28,
-            ),
-            const SizedBox(width: 8),
-            Text(
-              'PHOENIX AI',
-              style: TextStyle(
-                fontFamily: 'Orbitron',
-                fontSize: 22,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 2,
-                color: const Color(0xFFFFA726),
-                shadows: [
-                  Shadow(
-                    color: const Color(0xFFFFA726).withOpacity(0.3),
-                    blurRadius: 10,
-                  ),
-                ],
+        const Text(
+          '★',
+          style: TextStyle(
+            color: Color(0xFFFFA726),
+            fontSize: 24,
+          ),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 4),
+        Text(
+          'PHOENIX AI',
+          style: TextStyle(
+            fontFamily: 'Orbitron',
+            fontSize: 22,
+            fontWeight: FontWeight.w900,
+            letterSpacing: 2.5,
+            color: const Color(0xFFFFA726),
+            shadows: [
+              Shadow(
+                color: const Color(0xFFFFA726).withOpacity(0.3),
+                blurRadius: 10,
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         const Text(
           '— X —',
           style: TextStyle(
             color: Color(0xFFFFA726),
-            fontSize: 10,
+            fontSize: 9,
             letterSpacing: 4,
           ),
           textAlign: TextAlign.center,
@@ -144,57 +179,78 @@ class _DashboardScreenState extends State<DashboardScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          _buildActionButton("AI Voice\nAssistant", Icons.mic, true),
-          _buildActionButton("Accident\nDetection", Icons.settings_backup_restore, false),
-          _buildActionButton("Live\nLocation", Icons.location_on, false),
-          _buildActionButton("Ride\nRecording", Icons.videocam, false),
-          _buildActionButton("Smart\nConnectivity", Icons.wifi, false),
+          _buildActionButton("AI Voice\nAssistant", "🎙️", _voice.isListening, () {
+            if (_voice.isListening) {
+              _voice.stopListening();
+            } else {
+              _voice.startListening();
+            }
+          }),
+          _buildActionButton("Accident\nDetection", "🛡️", _sos.isInSosState, () {
+            _ble.simulateCrash();
+          }),
+          _buildActionButton("Live\nLocation", "📍", _ble.isConnected, () {}),
+          _buildActionButton("Ride\nRecording", "📹", _ble.isCameraRecording, () {
+            if (_ble.isConnected) _ble.toggleCamera();
+          }),
+          _buildActionButton("Smart\nConnectivity", "📶", _ble.isConnected, () {
+            if (_ble.isConnected) {
+              _ble.disconnect();
+            } else {
+              _ble.connectToHelmet();
+            }
+          }),
         ],
       ),
     );
   }
 
-  Widget _buildActionButton(String label, IconData icon, bool isActive) {
+  Widget _buildActionButton(String label, String emoji, bool isActive, VoidCallback onTap) {
     final activeColor = const Color(0xFFFFA726);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8.0),
-      child: Column(
-        children: [
-          Container(
-            width: 50,
-            height: 50,
-            decoration: BoxDecoration(
-              color: const Color(0xFF0D111C),
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: isActive ? activeColor : Colors.white10,
-                width: isActive ? 2 : 1,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(25),
+        child: Column(
+          children: [
+            Container(
+              width: 50,
+              height: 50,
+              decoration: BoxDecoration(
+                color: const Color(0xFF0D111C),
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: isActive ? activeColor : Colors.white10,
+                  width: isActive ? 2 : 1,
+                ),
+                boxShadow: isActive ? [
+                  BoxShadow(
+                    color: activeColor.withOpacity(0.2),
+                    blurRadius: 8,
+                    spreadRadius: 2,
+                  )
+                ] : null,
               ),
-              boxShadow: isActive ? [
-                BoxShadow(
-                  color: activeColor.withOpacity(0.2),
-                  blurRadius: 8,
-                  spreadRadius: 2,
-                )
-              ] : null,
+              child: Center(
+                child: Text(
+                  emoji,
+                  style: const TextStyle(fontSize: 18),
+                ),
+              ),
             ),
-            child: Icon(
-              icon,
-              color: isActive ? activeColor : Colors.white70,
-              size: 20,
+            const SizedBox(height: 6),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 10,
+                color: isActive ? activeColor : Colors.white54,
+                height: 1.2,
+              ),
             ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 10,
-              color: isActive ? activeColor : Colors.white54,
-              height: 1.2,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -209,20 +265,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
       clipBehavior: Clip.antiAlias,
       child: Stack(
         children: [
-          // Map Background placeholder
+          // Symmetrical vector grid painter for HUD Map path
           Positioned.fill(
-            child: Image.asset(
-              'assets/map_placeholder.png', // Fallback local asset name
-              fit: BoxFit.cover,
-              errorBuilder: (context, _, __) {
-                return CustomPaint(
-                  painter: MapGridPainter(),
-                );
-              },
+            child: CustomPaint(
+              painter: HudMapPainter(),
             ),
           ),
 
-          // Speedometer Overlaid on the map
+          // Speedometer Overlaid on Map
           Positioned(
             top: 20,
             right: 20,
@@ -231,7 +281,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               height: 80,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: const Color(0xFF07080D).withOpacity(0.8),
+                color: const Color(0xFF07080D).withOpacity(0.85),
                 border: Border.all(
                   color: const Color(0xFF00E5FF),
                   width: 3,
@@ -247,7 +297,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    '$_speed',
+                    _ble.isConnected ? '66' : '0',
                     style: const TextStyle(
                       fontFamily: 'Orbitron',
                       fontSize: 24,
@@ -267,7 +317,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           ),
 
-          // Current Location Compass Button
+          // Location navigation compass arrow (using emoji)
           Positioned(
             top: 20,
             left: 20,
@@ -277,10 +327,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 shape: BoxShape.circle,
                 color: Color(0xFF07080D),
               ),
-              child: const Icon(
-                Icons.navigation,
-                color: Color(0xFF00E5FF),
-                size: 20,
+              child: const Text(
+                '🧭',
+                style: TextStyle(fontSize: 16),
               ),
             ),
           ),
@@ -305,33 +354,39 @@ class _DashboardScreenState extends State<DashboardScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'System Status:',
+                  'SYSTEM STATUS:',
                   style: TextStyle(
                     color: Colors.white54,
                     fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.5,
                   ),
                 ),
-                const Text(
-                  'Optimal',
+                Text(
+                  _sos.isInSosState ? 'CRASH ALERT' : 'Optimal',
                   style: TextStyle(
-                    color: Color(0xFF39FF14), // Neon Green
+                    color: _sos.isInSosState ? const Color(0xFFFF3838) : const Color(0xFF39FF14),
                     fontWeight: FontWeight.bold,
                     fontSize: 18,
                   ),
                 ),
                 const SizedBox(height: 15),
-                _buildStatusRow(Icons.battery_std, 'Battery', '$_batteryLevel%'),
+                _buildStatusRow('🔋', 'Battery', '${_ble.batteryLevel}%'),
                 const SizedBox(height: 8),
-                _buildStatusRow(Icons.videocam, 'Camera', _isRecording ? 'On' : 'Standby'),
+                _buildStatusRow(
+                  _ble.isCameraRecording ? '🔴' : '📷', 
+                  'Camera', 
+                  _ble.isCameraRecording ? 'On' : 'Standby'
+                ),
                 const SizedBox(height: 8),
-                _buildStatusRow(Icons.cell_tower, 'Network', _networkType),
+                _buildStatusRow('📶', 'Network', _ble.isConnected ? 'LTE' : 'Offline'),
               ],
             ),
           ),
           Expanded(
             flex: 2,
             child: Image.asset(
-              'web/assets/helmet.png',
+              'assets/helmet.png',
               height: 120,
               fit: BoxFit.contain,
               errorBuilder: (context, _, __) {
@@ -353,10 +408,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  Widget _buildStatusRow(IconData icon, String label, String value) {
+  Widget _buildStatusRow(String emoji, String label, String value) {
     return Row(
       children: [
-        Icon(icon, size: 16, color: const Color(0xFFFFA726)),
+        Text(emoji, style: const TextStyle(fontSize: 14)),
         const SizedBox(width: 8),
         Text(
           '$label: ',
@@ -382,11 +437,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Ride Controls',
+            'RIDE CONTROLS',
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.bold,
               color: Colors.white70,
+              letterSpacing: 0.5,
             ),
           ),
           const SizedBox(height: 12),
@@ -394,15 +450,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
             children: [
               Expanded(
                 child: _buildControlBtn(
-                  label: _isRecording ? 'Stop Rec' : 'Start Recording',
-                  icon: _isRecording ? Icons.pause : Icons.play_arrow,
+                  label: _ble.isCameraRecording ? 'Stop Rec' : 'Start Recording',
+                  emoji: _ble.isCameraRecording ? '⏹️' : '📹',
                   bgColor: Colors.white12,
                   textColor: Colors.white,
                   borderColor: const Color(0xFFFFA726),
                   onTap: () {
-                    setState(() {
-                      _isRecording = !_isRecording;
-                    });
+                    if (_ble.isConnected) _ble.toggleCamera();
                   },
                 ),
               ),
@@ -410,12 +464,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Expanded(
                 child: _buildControlBtn(
                   label: 'SOS',
-                  icon: Icons.phone_disabled,
-                  bgColor: const Color(0xFFFF3838),
+                  emoji: '🚨',
+                  bgColor: const Color(0xFFFF3838).withOpacity(0.15),
                   textColor: Colors.white,
                   borderColor: Colors.redAccent,
                   onTap: () {
-                    // Trigger emergency sequence
+                    _ble.simulateCrash();
                   },
                 ),
               ),
@@ -423,14 +477,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Expanded(
                 child: _buildControlBtn(
                   label: 'AI Mic',
-                  icon: _isListening ? Icons.mic : Icons.mic_off,
-                  bgColor: const Color(0xFF00E5FF).withOpacity(0.2),
+                  emoji: '🎙️',
+                  bgColor: const Color(0xFF00E5FF).withOpacity(0.15),
                   textColor: const Color(0xFF00E5FF),
                   borderColor: const Color(0xFF00E5FF),
                   onTap: () {
-                    setState(() {
-                      _isListening = !_isListening;
-                    });
+                    if (_voice.isListening) {
+                      _voice.stopListening();
+                    } else {
+                      _voice.startListening();
+                    }
                   },
                 ),
               ),
@@ -443,7 +499,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   Widget _buildControlBtn({
     required String label,
-    required IconData icon,
+    required String emoji,
     required Color bgColor,
     required Color textColor,
     required Color borderColor,
@@ -461,7 +517,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ),
         child: Column(
           children: [
-            Icon(icon, color: textColor, size: 18),
+            Text(emoji, style: const TextStyle(fontSize: 18)),
             const SizedBox(height: 4),
             Text(
               label,
@@ -488,7 +544,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       ),
       child: Row(
         children: [
-          const Icon(Icons.warning, color: Color(0xFFFF3838), size: 18),
+          const Text('⚠️', style: TextStyle(fontSize: 14)),
           const SizedBox(width: 10),
           const Expanded(
             child: Text(
@@ -528,10 +584,158 @@ class _DashboardScreenState extends State<DashboardScreen> {
       ],
     );
   }
+
+  Widget _buildSosWarningOverlay() {
+    return Container(
+      color: Colors.black.withOpacity(0.95),
+      width: double.infinity,
+      height: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: const Color(0xFFFF3838).withOpacity(0.15),
+              border: Border.all(color: const Color(0xFFFF3838), width: 3),
+            ),
+            child: const Text(
+              '⚠️',
+              style: TextStyle(fontSize: 60),
+            ),
+          ),
+          const SizedBox(height: 30),
+          const Text(
+            "ACCIDENT DETECTED",
+            style: TextStyle(
+              color: Color(0xFFFF3838),
+              fontSize: 28,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 2,
+            ),
+          ),
+          const SizedBox(height: 15),
+          const Text(
+            "Sending Emergency SOS Alert and your location to rescue contacts in:",
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.white70, fontSize: 16),
+          ),
+          const SizedBox(height: 40),
+          Text(
+            "${_sos.countdownSeconds}",
+            style: const TextStyle(
+              fontSize: 100,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
+          ),
+          const SizedBox(height: 10),
+          const Text(
+            "SECONDS",
+            style: TextStyle(color: Colors.white30, letterSpacing: 5),
+          ),
+          const SizedBox(height: 50),
+          const Text(
+            "Speak \"Cancel\" or tap the button below to abort SOS",
+            style: TextStyle(color: Colors.white54, fontStyle: FontStyle.italic),
+          ),
+          const SizedBox(height: 25),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: Colors.black,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 18),
+            ),
+            onPressed: () => _sos.cancelSos(),
+            child: const Text(
+              "I'm Okay - Cancel SOS",
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildVoiceAssistantOverlay() {
+    return Container(
+      color: Colors.black.withOpacity(0.94),
+      width: double.infinity,
+      height: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          // Pulsing Glow voice effect
+          Container(
+            padding: const EdgeInsets.all(25),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: const Color(0xFF00E5FF).withOpacity(0.15),
+              border: Border.all(color: const Color(0xFF00E5FF), width: 3),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF00E5FF).withOpacity(0.3),
+                  blurRadius: 30,
+                  spreadRadius: 5,
+                )
+              ],
+            ),
+            child: const Text(
+              '🎙️',
+              style: TextStyle(fontSize: 60),
+            ),
+          ),
+          const SizedBox(height: 40),
+          const Text(
+            "Hey Nova",
+            style: TextStyle(
+              fontSize: 28,
+              fontFamily: 'Orbitron',
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            "How can I assist you, sir?",
+            style: TextStyle(color: Color(0xFF00E5FF), fontSize: 15, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 40),
+          if (_voice.lastWords.isNotEmpty) ...[
+            Text(
+              "\"${_voice.lastWords}\"",
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 16,
+                fontStyle: FontStyle.italic,
+                color: Colors.white70,
+              ),
+            ),
+            const SizedBox(height: 40),
+          ],
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.white12,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 12),
+              side: const BorderSide(color: Colors.white24),
+            ),
+            onPressed: () => _voice.stopListening(),
+            child: const Text("Dismiss"),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 // Custom Painter to draw grid lines representing the map layout in the mockup
-class MapGridPainter extends CustomPainter {
+class HudMapPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
