@@ -244,13 +244,33 @@ body {
   color: var(--gold-accent);
   text-shadow: 0 0 10px var(--gold-accent-glow);
 }
-.logo-subtitle {
-  font-size: 0.5rem;
-  letter-spacing: 5px;
+.logo-subtitle-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+.x-line {
+  width: 30px;
+  height: 1.2px;
+  background: var(--gold-accent);
+  opacity: 0.6;
+}
+.x-title {
   color: var(--gold-accent);
-  margin-top: 2px;
-  opacity: 0.9;
-  text-indent: 5px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.bg-circuit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
 }
 
 /* Circular quick actions list */
